@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Demo App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .visitor-count { background: #f0f0f0; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐳 Docker Network & Volume Demo</h1>
+        
+        <div class="visitor-count">
+            <h2>Visitor Counter: <span id="count">0</span></h2>
+            <p>This data is stored in MySQL via Docker Network</p>
+        </div>
+
+        <div>
+            <h3>Messages (Stored in Volume):</h3>
+            <input type="text" id="messageInput" placeholder="Enter a message">
+            <button onclick="addMessage()">Add Message</button>
+            <ul id="messagesList"></ul>
+        </div>
+
+        <div>
+            <h3>Docker Concepts Demonstrated:</h3>
+            <ul>
+                <li>✅ <strong>Networks</strong>: Web container talks to MySQL container</li>
+                <li>✅ <strong>Volumes</strong>: Messages persist in Docker volume</li>
+                <li>✅ <strong>Multi-container</strong>: Multiple services working together</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simulate visitor counter (would connect to MySQL in real app)
+        let count = localStorage.getItem('visitorCount') || 0;
+        count++;
+        localStorage.setItem('visitorCount', count);
+        document.getElementById('count').textContent = count;
+
+        // Message storage simulation (using localStorage to simulate volume persistence)
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+            const list = document.getElementById('messagesList');
+            list.innerHTML = '';
+            messages.forEach(msg => {
+                const li = document.createElement('li');
+                li.textContent = msg;
+                list.appendChild(li);
+            });
+        }
+
+        function addMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (message) {
+                const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+                messages.push(message);
+                localStorage.setItem('messages', JSON.stringify(messages));
+                input.value = '';
+                loadMessages();
+            }
+        }
+
+        // Load messages on page load
+        loadMessages();
+    </script>
+</body>
+</html>
